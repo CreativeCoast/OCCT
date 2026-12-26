@@ -23,6 +23,9 @@ You may replace the two files with your own build of the library, for example a 
 compiled with the same config. Keep the file names. LeoPix calls the loader's default export with
 { locateFile, print, printErr } and uses the classes listed in build/custom_build.yml.
 
+The easy way is in LeoPix itself: Edit > Preferences... > CAD Kernel > Use My Own..., then reload.
+It changes no file here, and Reset to Built In goes back. Or replace the files in this folder:
+
 Where this folder is:
   macOS     LeoPix.app/Contents/Resources/cad   (Finder: right-click LeoPix > Show Package
             Contents). Changing files inside the app breaks its code signature and macOS may

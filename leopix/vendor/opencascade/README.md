@@ -91,12 +91,13 @@ LeoPix calls the loader's default export with `{ locateFile, print, printErr }` 
 classes listed in `build/custom_build.yml`; a replacement must keep them and the two file names.
 An update of LeoPix puts the shipped files back.
 
-- **Web editor**: your browser downloads the files from `/cad/leopix_occt.wasm` and
-  `/cad/leopix_occt.js` on the editor's address, so make it use yours instead: in Chrome or Edge,
-  open the developer tools, turn on Sources › Overrides with a folder of your own, and put your two
-  files at the same path in it (`<editor host>/cad/`). A browser extension or local proxy that
-  redirects those two addresses does the same. Keep the developer tools open while you work
-  (overrides apply only then) and reload the page. This changes only your browser.
+The easy way, in the web editor and the desktop app: **Edit › Preferences… › CAD Kernel › Use My
+Own…**, pick both files, and reload. They stay in your browser (or in the desktop app's own storage)
+and are never uploaded; **Reset to Built In** goes back. On the desktop this changes no file of the
+app, so nothing needs signing again.
+
+In the desktop app you can also replace the files themselves:
+
 - **Windows**: replace the two files in the `cad` folder next to `LeoPix.exe` (by default
   `%LOCALAPPDATA%\LeoPix\cad` for the setup .exe, `C:\Program Files\LeoPix\cad` for the .msi,
   which needs an administrator). Nothing else to do: Windows does not check resource files.
