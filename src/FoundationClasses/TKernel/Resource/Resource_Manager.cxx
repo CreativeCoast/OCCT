@@ -11,6 +11,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #include <Resource_Manager.hxx>
 
@@ -34,6 +37,9 @@
 #include <cerrno>
 
 IMPLEMENT_STANDARD_RTTIEXT(Resource_Manager, Standard_Transient)
+// OCJS_PATCH_NOEXCEPT_DTOR: explicit noexcept destructor eliminates EH landing pads
+Resource_Manager::~Resource_Manager() noexcept = default;
+
 
 //! Auxiliary enumeration for function WhatKindOfLine().
 enum Resource_KindOfLine

@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #ifndef _BRepOffsetAPI_ThruSections_HeaderFile
 #define _BRepOffsetAPI_ThruSections_HeaderFile
@@ -65,6 +68,8 @@ public:
   Standard_EXPORT BRepOffsetAPI_ThruSections(const bool   isSolid = false,
                                              const bool   ruled   = false,
                                              const double pres3d  = 1.0e-06);
+
+  Standard_EXPORT ~BRepOffsetAPI_ThruSections() noexcept; // OCJS_PATCH_NOEXCEPT_DTOR
 
   //! Initializes this algorithm for building a shell or a solid
   //! passing through a set of sections, where:

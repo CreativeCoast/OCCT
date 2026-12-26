@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
@@ -50,6 +53,9 @@
 
 #include <cstdio>
 IMPLEMENT_STANDARD_RTTIEXT(BRepFill_NSections, BRepFill_SectionLaw)
+// OCJS_PATCH_NOEXCEPT_DTOR: explicit noexcept destructor eliminates EH landing pads
+BRepFill_NSections::~BRepFill_NSections() noexcept = default;
+
 
 #ifdef OCCT_DEBUG
 static bool Affich = 0;

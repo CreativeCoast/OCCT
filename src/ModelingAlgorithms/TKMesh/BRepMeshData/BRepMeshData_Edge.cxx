@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #include <BRepMeshData_Edge.hxx>
 #include <BRepMeshData_PCurve.hxx>
@@ -33,7 +36,8 @@ BRepMeshData_Edge::BRepMeshData_Edge(const TopoDS_Edge&                         
 
 //=================================================================================================
 
-BRepMeshData_Edge::~BRepMeshData_Edge() = default;
+// OCJS_PATCH_NOEXCEPT_DTOR: explicit noexcept destructor eliminates EH landing pads
+BRepMeshData_Edge::~BRepMeshData_Edge() noexcept = default;
 
 //=================================================================================================
 

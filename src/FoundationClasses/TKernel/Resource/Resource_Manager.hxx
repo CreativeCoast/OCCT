@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #ifndef _Resource_Manager_HeaderFile
 #define _Resource_Manager_HeaderFile
@@ -50,6 +53,8 @@ public:
 
   //! Create an empty Resource manager
   Standard_EXPORT Resource_Manager();
+
+  Standard_EXPORT ~Resource_Manager() noexcept; // OCJS_PATCH_NOEXCEPT_DTOR
 
   //! Create a Resource manager.
   //! @param[in] theName  description file name

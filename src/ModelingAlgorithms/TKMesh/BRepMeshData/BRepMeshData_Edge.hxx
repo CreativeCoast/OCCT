@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #ifndef _BRepMeshData_Edge_HeaderFile
 #define _BRepMeshData_Edge_HeaderFile
@@ -31,7 +34,7 @@ public:
                                     const occ::handle<NCollection_IncAllocator>& theAllocator);
 
   //! Destructor.
-  Standard_EXPORT ~BRepMeshData_Edge() override;
+  Standard_EXPORT ~BRepMeshData_Edge() noexcept override; // OCJS_PATCH_NOEXCEPT_DTOR
 
   //! Returns number of pcurves assigned to current edge.
   Standard_EXPORT int PCurvesNb() const override;

@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 #ifndef _STEPCAFControl_ActorWrite_HeaderFile
 #define _STEPCAFControl_ActorWrite_HeaderFile
@@ -32,6 +35,8 @@ class STEPCAFControl_ActorWrite : public STEPControl_ActorWrite
 
 public:
   Standard_EXPORT STEPCAFControl_ActorWrite();
+
+  Standard_EXPORT ~STEPCAFControl_ActorWrite() noexcept; // OCJS_PATCH_NOEXCEPT_DTOR
 
   //! Check whether shape S is assembly
   //! Returns True if shape is registered in assemblies map

@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: explicit noexcept destructor, for smaller WebAssembly.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_noexcept_destructors.py), LGPL-2.1.
 
 // Modified:	Mon Jan 12 10:50:10 1998
 //              gestion automatique de l'origine et de l'orientation
@@ -254,6 +257,10 @@ static TopoDS_Solid MakeSolid(TopoDS_Shell&      shell,
 }
 
 //=================================================================================================
+
+
+// OCJS_PATCH_NOEXCEPT_DTOR: explicit noexcept destructor eliminates EH landing pads
+BRepOffsetAPI_ThruSections::~BRepOffsetAPI_ThruSections() noexcept = default;
 
 BRepOffsetAPI_ThruSections::BRepOffsetAPI_ThruSections(const bool   isSolid,
                                                        const bool   ruled,
