@@ -1,0 +1,38 @@
+{
+  "id": "8.0.1-9297f6ce266d",
+  "url": "https://github.com/CreativeCoast/OCCT/tree/leopix-occt-8.0.1-9297f6ce266d/leopix",
+  "download": "https://github.com/CreativeCoast/OCCT/archive/refs/tags/leopix-occt-8.0.1-9297f6ce266d.zip",
+  "mirror": "https://assets.leopix.app/source/occt/8.0.1-9297f6ce266d/leopix-occt-8.0.1-9297f6ce266d.tar.xz",
+  "tag": "leopix-occt-8.0.1-9297f6ce266d",
+  "built": {
+    "wasmSha256": "9297f6ce266d63cecc00798443266c307e18f656c23fd47b0039e85326d5cd29",
+    "jsSha256": "dae719b0354c2a275fb4e9f689e3dd7155b810af6641611cdc931455483194ba"
+  },
+  "image": "ghcr.io/taucad/opencascade.js:3.1.0-single-threaded@sha256:d7bf97ada840afb0f0e0f6bba04b1b55dd0d276e1679a3e40c1431a2cf44900b",
+  "occt": {
+    "version": "8.0.1",
+    "tag": "V8_0_1",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "repository": "https://github.com/Open-Cascade-SAS/OCCT"
+  },
+  "occtFork": {
+    "branch": "leopix/8.0.1",
+    "commit": "432df74c2fc6dd0ceecb0bbfcbaed4603e2cde98",
+    "repository": "https://github.com/CreativeCoast/OCCT"
+  },
+  "opencascadeJs": {
+    "version": "3.1.0",
+    "commit": "341fa789f49ce73db76a0209d89ae518cc64a52d",
+    "repository": "https://github.com/taucad/opencascade.js"
+  },
+  "emscripten": {
+    "version": "6.0.5",
+    "revision": "1db513782be24469589d7cb8a1f1834e9a33f271"
+  },
+  "replicadOpencascadejs": {
+    "version": "1.2.1",
+    "commit": "5e4ad9bb5a35bb9ae0571e91c25fa1897ba0570c",
+    "repository": "https://github.com/sgenoud/replicad",
+    "path": "packages/replicad-opencascadejs/build-config"
+  }
+}

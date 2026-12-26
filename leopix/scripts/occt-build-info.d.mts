@@ -1,0 +1,20 @@
+// Types of occt-build-info.mjs (plain JavaScript, so the build scripts run without a compiler).
+export declare const OCCT_IMAGE_REPO: string;
+export declare const OCCT_IMAGE_TAG: string;
+export declare const OCCT_IMAGE_DIGEST: string;
+export declare const OCCT_IMAGE: string;
+export declare const OCCT: { version: string; tag: string; commit: string; repository: string };
+export declare const OCCT_FORK: { branch: string; commit: string; repository: string };
+export declare const OCCT_FORK_IMAGE: string;
+export declare const OPENCASCADE_JS: { version: string; commit: string; repository: string };
+export declare const EMSCRIPTEN: { version: string; revision: string };
+export declare const REPLICAD_OPENCASCADEJS: { version: string; commit: string; repository: string; path: string };
+export declare function sourceTag(id: string): string;
+export declare function sourceUrl(id: string): string;
+export declare function sourceZipUrl(id: string): string;
+export declare const MIRROR_BUCKET: string;
+export declare function mirrorKeyPrefix(id: string): string;
+export declare function mirrorFileName(id: string): string;
+export declare function mirrorUrl(id: string): string;
+export declare const OFFER_COMPANY: { name: string; place: string; url: string };
+export declare function writtenOffer(id: string): string;
