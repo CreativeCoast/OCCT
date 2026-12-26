@@ -11,6 +11,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: nearest and farthest solution index set (was uninitialised).
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_geom2dgcc_tancengeo_index.py), LGPL-2.1.
 
 #include <Extrema_ExtPC2d.hxx>
 #include <Extrema_POnCurv2d.hxx>
@@ -54,7 +57,9 @@ Geom2dGcc_Circ2dTanCenGeo::Geom2dGcc_Circ2dTanCenGeo(const Geom2dGcc_QCurve& Qua
   NCollection_Array1<double>   theDist2(1, 2);
   NCollection_Array1<double>   theParam(1, 2);
   theDist2(1)               = RealLast();
-  theDist2(2)               = 0.;
+  theDist2(2)               = -1.;
+  Index(1)                  = 0;
+  Index(2)                  = 0;
   int                 i     = 1;
   int                 nbsol = 0;
   gp_Dir2d            dirx(gp_Dir2d::D::X);
@@ -82,12 +87,14 @@ Geom2dGcc_Circ2dTanCenGeo::Geom2dGcc_Circ2dTanCenGeo(const Geom2dGcc_QCurve& Qua
       theDist2(1) = distmin.SquareDistance(i);
       theParam(1) = thePar;
       pTan(1)     = distmin.Point(i).Value();
+      Index(1)    = i;
     }
     if (distmin.SquareDistance(i) > theDist2(2))
     {
       theDist2(2) = distmin.SquareDistance(i);
       theParam(2) = thePar;
       pTan(2)     = distmin.Point(i).Value();
+      Index(2)    = i;
     }
     i++;
   }
