@@ -11,6 +11,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: using declarations replaced with forwarding methods Embind can bind.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_using_statements.py), LGPL-2.1.
 
 #ifndef _BRepAlgoAPI_Algo_HeaderFile
 #define _BRepAlgoAPI_Algo_HeaderFile
@@ -38,20 +41,21 @@ public:
 
   // Provide access to methods of protected base class BOPAlgo_Options
   // (inherited as protected to avoid problems with SWIG wrapper)
-  using BOPAlgo_Options::Clear;
-  using BOPAlgo_Options::ClearWarnings;
-  using BOPAlgo_Options::DumpErrors;
-  using BOPAlgo_Options::DumpWarnings;
-  using BOPAlgo_Options::FuzzyValue;
-  using BOPAlgo_Options::GetReport;
-  using BOPAlgo_Options::HasError;
-  using BOPAlgo_Options::HasErrors;
-  using BOPAlgo_Options::HasWarning;
-  using BOPAlgo_Options::HasWarnings;
-  using BOPAlgo_Options::RunParallel;
-  using BOPAlgo_Options::SetFuzzyValue;
-  using BOPAlgo_Options::SetRunParallel;
-  using BOPAlgo_Options::SetUseOBB;
+  // using BOPAlgo_Options -- replaced with explicit forwarding for Embind
+  void Clear() override { BOPAlgo_Options::Clear(); }
+  void ClearWarnings() { BOPAlgo_Options::ClearWarnings(); }
+  void DumpErrors(Standard_OStream& theOS) const { BOPAlgo_Options::DumpErrors(theOS); }
+  void DumpWarnings(Standard_OStream& theOS) const { BOPAlgo_Options::DumpWarnings(theOS); }
+  double FuzzyValue() const { return BOPAlgo_Options::FuzzyValue(); }
+  const occ::handle<Message_Report>& GetReport () const { return BOPAlgo_Options::GetReport(); }
+  bool HasError (const occ::handle<Standard_Type>& theType) const { return BOPAlgo_Options::HasError(theType); }
+  bool HasErrors() const { return BOPAlgo_Options::HasErrors(); }
+  bool HasWarning (const occ::handle<Standard_Type>& theType) const { return BOPAlgo_Options::HasWarning(theType); }
+  bool HasWarnings() const { return BOPAlgo_Options::HasWarnings(); }
+  bool RunParallel() const { return BOPAlgo_Options::RunParallel(); }
+  void SetFuzzyValue(const double theFuzz) { BOPAlgo_Options::SetFuzzyValue(theFuzz); }
+  void SetRunParallel(const bool theFlag) { BOPAlgo_Options::SetRunParallel(theFlag); }
+  void SetUseOBB(const bool theUseOBB) { BOPAlgo_Options::SetUseOBB(theUseOBB); }
 
 protected:
   //! Empty constructor

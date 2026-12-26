@@ -11,6 +11,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: using declarations replaced with forwarding methods Embind can bind.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_using_statements.py), LGPL-2.1.
 
 #ifndef _BlendFunc_ConstThroatInv_HeaderFile
 #define _BlendFunc_ConstThroatInv_HeaderFile
@@ -45,7 +48,8 @@ public:
   //! False otherwise.
   Standard_EXPORT bool Derivatives(const math_Vector& X, math_Matrix& D) override;
 
-  using Blend_FuncInv::Set;
+  // using Blend_FuncInv::Set;
+  void Set (const bool OnFirst, const occ::handle<Adaptor2d_Curve2d>& COnSurf) override { BlendFunc_GenChamfInv::Set(OnFirst, COnSurf); }
 
   Standard_EXPORT void Set(const double theThroat, const double, const int Choix) override;
 
