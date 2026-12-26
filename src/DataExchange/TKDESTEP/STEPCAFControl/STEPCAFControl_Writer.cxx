@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: material density exported in g/cm3.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_stepcaf_material_density_unit.py), LGPL-2.1.
 
 // CURRENT LIMITATIONS:
 // when val props and names assigned to instance of
@@ -5475,12 +5478,12 @@ bool STEPCAFControl_Writer::writeMaterials(const occ::handle<XSControl_WorkSessi
           occ::handle<StepBasic_SiUnitAndMassUnit> aSMU = new StepBasic_SiUnitAndMassUnit;
           aSMU->SetName(StepBasic_sunGram);
           occ::handle<StepBasic_DerivedUnitElement> aDUE1 = new StepBasic_DerivedUnitElement;
-          aDUE1->Init(aSMU, 3.0);
+          aDUE1->Init(aSMU, 1.0);
           // length
           occ::handle<StepBasic_SiUnitAndLengthUnit> aSLU = new StepBasic_SiUnitAndLengthUnit;
           aSLU->Init(true, StepBasic_spCenti, StepBasic_sunMetre);
           occ::handle<StepBasic_DerivedUnitElement> aDUE2 = new StepBasic_DerivedUnitElement;
-          aDUE2->Init(aSLU, 2.0);
+          aDUE2->Init(aSLU, -3.0);
           // other
           occ::handle<NCollection_HArray1<occ::handle<StepBasic_DerivedUnitElement>>> aHADUE =
             new NCollection_HArray1<occ::handle<StepBasic_DerivedUnitElement>>(1, 2);
