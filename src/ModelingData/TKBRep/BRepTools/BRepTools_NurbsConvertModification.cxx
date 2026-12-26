@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: faces that are already NURBS keep their surface.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_nurbsconvert_mesh_only_face.py), LGPL-2.1.
 
 #include <BRepTools_NurbsConvertModification.hxx>
 
@@ -370,6 +373,16 @@ bool BRepTools_NurbsConvertModification::NewTriangulation(const TopoDS_Face&    
                                                           occ::handle<Poly_Triangulation>& theTri)
 {
   if (!BRepTools_CopyModification::NewTriangulation(theFace, theTri))
+  {
+    return false;
+  }
+
+  // libcascade #39: a face whose surface this modification did not convert
+  // (already B-spline/Bezier) must keep its surface. Handing its mesh to
+  // BRepTools_Modifier makes it rebuild the face as a bare triangulation with
+  // no surface, which mutates the input edges and later dereferences the
+  // null surface in IsConvert().
+  if (BRep_Tool::IsGeometric(theFace) && newSurface(myMap, theFace).IsNull())
   {
     return false;
   }
@@ -935,6 +948,16 @@ bool BRepTools_NurbsConvertModification::NewPolygonOnTriangulation(
   occ::handle<Poly_PolygonOnTriangulation>& thePoly)
 {
   if (!BRepTools_CopyModification::NewPolygonOnTriangulation(theEdge, theFace, thePoly))
+  {
+    return false;
+  }
+
+  // libcascade #39: a face whose surface this modification did not convert
+  // (already B-spline/Bezier) must keep its surface. Handing its mesh to
+  // BRepTools_Modifier makes it rebuild the face as a bare triangulation with
+  // no surface, which mutates the input edges and later dereferences the
+  // null surface in IsConvert().
+  if (BRep_Tool::IsGeometric(theFace) && newSurface(myMap, theFace).IsNull())
   {
     return false;
   }
