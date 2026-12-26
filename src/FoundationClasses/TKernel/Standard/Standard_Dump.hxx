@@ -10,6 +10,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: dump macros can be compiled out with OCCT_NO_DUMP.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_standard_dump.py), LGPL-2.1.
 
 #ifndef _Standard_Dump_HeaderFile
 #define _Standard_Dump_HeaderFile
@@ -60,6 +63,28 @@
 //! The Dump result prepared by these macros is an output stream, it is not arranged with spaces and
 //! line feed. To have output in a more readable way, use ConvertToAlignedString method for obtained
 //! stream.
+
+#ifdef OCCT_NO_DUMP
+#define OCCT_CLASS_NAME(theClass) ""
+#define OCCT_DUMP_CLASS_BEGIN(theOStream, theField) { }
+#define OCCT_DUMP_TRANSIENT_CLASS_BEGIN(theOStream) { }
+#define OCCT_DUMP_FIELD_VALUE_NUMERICAL(theOStream, theField) { }
+#define OCCT_DUMP_FIELD_VALUE_NUMERICAL_INC(theOStream, theField, theIncName) { }
+#define OCCT_INIT_FIELD_VALUE_REAL(theOStream, theStreamPos, theField) { }
+#define OCCT_INIT_FIELD_VALUE_INTEGER(theOStream, theStreamPos, theField) { }
+#define OCCT_DUMP_FIELD_VALUE_STRING(theOStream, theField) { }
+#define OCCT_DUMP_FIELD_VALUE_POINTER(theOStream, theField) { }
+#define OCCT_DUMP_FIELD_VALUE_GUID(theOStream, theField) { }
+#define OCCT_DUMP_FIELD_VALUES_DUMPED(theOStream, theDepth, theField) { }
+#define OCCT_DUMP_FIELD_VALUES_DUMPED_INC(theOStream, theDepth, theField, theIncName) { }
+#define OCCT_INIT_FIELD_VALUES_DUMPED(theSStream, theStreamPos, theField) { }
+#define OCCT_DUMP_STREAM_VALUE_DUMPED(theOStream, theField) { }
+#define OCCT_DUMP_FIELD_VALUES_NUMERICAL(theOStream, theName, theCount, ...) { }
+#define OCCT_DUMP_FIELD_VALUES_STRING(theOStream, theName, theCount, ...) { }
+#define OCCT_DUMP_BASE_CLASS(theOStream, theDepth, theField) { }
+#define OCCT_DUMP_VECTOR_CLASS(theOStream, theName, theCount, ...) { }
+#define OCCT_INIT_VECTOR_CLASS(theOStream, theName, theStreamPos, theCount, ...) { }
+#else /* !OCCT_NO_DUMP */
 
 //! Converts the class type into a string value
 #define OCCT_CLASS_NAME(theClass) #theClass
@@ -291,6 +316,8 @@
       return false;                                                                                \
     theStreamPos = aStreamPos;                                                                     \
   }
+
+#endif /* !OCCT_NO_DUMP */
 
 //! Kind of key in Json string
 enum Standard_JsonKey
