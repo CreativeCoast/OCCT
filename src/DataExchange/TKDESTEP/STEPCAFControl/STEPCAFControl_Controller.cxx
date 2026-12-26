@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: IMPLEMENT_STANDARD_RTTIEXT written out by hand.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_stepcaf_dyntype.py), LGPL-2.1.
 
 #include <Interface_Static.hxx>
 #include <Standard_Type.hxx>
@@ -21,7 +24,30 @@
 
 #include <mutex>
 
-IMPLEMENT_STANDARD_RTTIEXT(STEPCAFControl_Controller, STEPControl_Controller)
+// OCJS_STEPCAF_RTTI_PATCH_MARKER: explicit RTTI replaces IMPLEMENT_STANDARD_RTTIEXT (see src/patches/patch_stepcaf_dyntype.py)
+OCCT_CHECK_BASE_CLASS(STEPCAFControl_Controller, STEPControl_Controller)
+namespace
+{
+const occ::handle<Standard_Type>& steocaf_control_controller_type_descriptor()
+{
+  static const occ::handle<Standard_Type> THE_TYPE_INSTANCE =
+    Standard_Type::Register(typeid(STEPCAFControl_Controller),
+                            STEPCAFControl_Controller::get_type_name(),
+                            sizeof(STEPCAFControl_Controller),
+                            STEPControl_Controller::get_type_descriptor());
+  return THE_TYPE_INSTANCE;
+}
+} // namespace
+
+const occ::handle<Standard_Type>& STEPCAFControl_Controller::get_type_descriptor()
+{
+  return steocaf_control_controller_type_descriptor();
+}
+
+const occ::handle<Standard_Type>& STEPCAFControl_Controller::DynamicType() const
+{
+  return steocaf_control_controller_type_descriptor();
+}
 
 //=================================================================================================
 
