@@ -11,6 +11,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: definitions added that a strict Emscripten link needs.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_strict_link_symbols.py), LGPL-2.1.
 
 #include <BRepBlend_CSWalking.hxx>
 
@@ -93,6 +96,20 @@ BRepBlend_CSWalking::BRepBlend_CSWalking(const occ::handle<Adaptor3d_Curve>&    
       curv(Curv)
 {
   domain = Domain;
+}
+
+bool BRepBlend_CSWalking::IsDone() const
+{
+  return done;
+}
+
+const occ::handle<BRepBlend_Line>& BRepBlend_CSWalking::Line() const
+{
+  if (!done)
+  {
+    throw StdFail_NotDone();
+  }
+  return line;
 }
 
 void BRepBlend_CSWalking::Perform(Blend_CSFunction& Func,

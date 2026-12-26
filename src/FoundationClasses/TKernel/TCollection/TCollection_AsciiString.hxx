@@ -13,6 +13,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: definitions added that a strict Emscripten link needs.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_strict_link_symbols.py), LGPL-2.1.
 
 #ifndef _TCollection_AsciiString_HeaderFile
 #define _TCollection_AsciiString_HeaderFile
@@ -1412,7 +1415,11 @@ public:
   //! @param[in] string1 first string to compare
   //! @param[in] string2 second C string to compare
   //! @return true if strings are equal
-  static bool IsEqual(const TCollection_AsciiString& string1, const char* const string2);
+  inline static bool IsEqual(const TCollection_AsciiString& string1,
+                             const char* const string2)
+  {
+    return string1.IsEqual(string2);
+  }
 
 #if Standard_CPP17_OR_HIGHER
   //! Returns True when the ASCII string and string_view are the same.

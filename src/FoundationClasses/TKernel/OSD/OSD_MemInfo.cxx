@@ -12,6 +12,9 @@
 //
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
+//
+// Modified 2026-12-26 by Creative Coast Limited for LeoPix: definitions added that a strict Emscripten link needs.
+// The change comes from opencascade.js 3.1.0 (src/patches/patch_strict_link_symbols.py), LGPL-2.1.
 
 #if (defined(_WIN32) || defined(__WIN32__))
   #include <windows.h>
@@ -35,6 +38,8 @@
 
 #if defined(__EMSCRIPTEN__)
   #include <emscripten.h>
+
+extern "C" struct mallinfo mallinfo() __attribute__((weak));
 
 //! Return WebAssembly heap size in bytes.
 EM_JS(double, OSD_MemInfo_getModuleHeapLength, (), { return Module.HEAP8.length; });
@@ -141,9 +146,10 @@ void OSD_MemInfo::Update()
   }
 
   #elif defined(__EMSCRIPTEN__)
-  if (IsActive(MemHeapUsage) || IsActive(MemWorkingSet) || IsActive(MemWorkingSetPeak))
+  if (mallinfo != nullptr
+      && (IsActive(MemHeapUsage) || IsActive(MemWorkingSet) || IsActive(MemWorkingSetPeak)))
   {
-    // /proc/%d/status is not emulated - get more info from mallinfo()
+    // /proc/%d/status is not emulated - get more info from mallinfo() when provided by the allocator.
     const struct mallinfo aMI = mallinfo();
     if (IsActive(MemHeapUsage))
     {
